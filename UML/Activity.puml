@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+start
+:Deschiderea cosului de cumparaturi;
+if (Cosul contine produse?) then (Da)
+  :Verificarea disponibilitatii produselor;
+  :Introducerea adresei de livrare;
+  :Alegerea metodei de plata;
+  :Confirmarea comenzii;
+  if (Plata este acceptata?) then (Da)
+    :Inregistrarea comenzii;
+    :Actualizarea stocului;
+    :Golirea cosului;
+    :Afisarea confirmarii;
+  else (Nu)
+    :Afisarea mesajului de eroare;
+    :Revenirea la cos;
+  endif
+else (Nu)
+  :Afisarea mesajului Cosul este gol;
+  :Revenirea la catalog;
+endif
+stop
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+actor "Client" as C
+actor "Administrator" as A
+rectangle "EasyShop" {
+  usecase "Autentificare" as UC1
+  usecase "Cautare produse" as UC2
+  usecase "Vizualizare produs" as UC3
+  usecase "Adaugare in cos" as UC4
+  usecase "Gestionare cos" as UC5
+  usecase "Finalizare comanda" as UC6
+  usecase "Istoric comenzi" as UC7
+  usecase "Gestionare produse" as UC8
+  usecase "Gestionare stocuri" as UC9
+  usecase "Gestionare comenzi" as UC10
+}
+C -- UC1
+C -- UC2
+C -- UC3
+C -- UC4
+C -- UC5
+C -- UC6
+C -- UC7
+A -- UC1
+A -- UC8
+A -- UC9
+A -- UC10
+UC6 ..> UC1 : <<include>>
+UC6 ..> UC5 : <<include>>
+UC4 ..> UC3 : <<include>>
+@enduml
